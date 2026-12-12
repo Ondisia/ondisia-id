@@ -9,6 +9,7 @@ import { motion } from "framer-motion";
 import { waUrl, WA_DEFAULT_MSG } from "@/lib/contact";
 
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 const FaqItem = ({ question, answer }: { question: string; answer: string }) => {
   const [open, setOpen] = useState(false);
@@ -189,6 +190,7 @@ const Index = () => {
                 title: t("apps.store.title"),
                 desc: t("apps.store.desc"),
                 status: t("apps.store.status"),
+                live: true,
                 icon: ShoppingCart,
                 color: "emerald",
                 link: "https://ondistore.com"
@@ -197,6 +199,7 @@ const Index = () => {
                 title: t("apps.card.title"),
                 desc: t("apps.card.desc"),
                 status: t("apps.card.status"),
+                live: false,
                 icon: Mail,
                 color: "blue",
                 link: "#"
@@ -205,6 +208,7 @@ const Index = () => {
                 title: t("apps.pes.title"),
                 desc: t("apps.pes.desc"),
                 status: t("apps.pes.status"),
+                live: false,
                 icon: Library,
                 color: "amber",
                 link: "#"
@@ -220,7 +224,7 @@ const Index = () => {
                 <Card className="h-full hover:shadow-elegant transition-all duration-300 border border-border/50 bg-background/50 backdrop-blur-sm group p-2 relative overflow-hidden">
                   <div className={`absolute top-0 right-0 p-4`}>
                     <span className={`text-xs font-semibold px-3 py-1 rounded-full ${
-                      app.status === 'Live' || app.status === 'Live' 
+                      app.live
                         ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400'
                         : 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'
                     }`}>
@@ -241,7 +245,7 @@ const Index = () => {
                     <CardDescription className="text-muted-foreground text-base leading-relaxed">
                       {app.desc}
                     </CardDescription>
-                    {app.link !== "#" && (
+                    {app.live && app.link !== "#" && (
                       <Button variant="outline" className="w-full mt-4 group-hover:bg-primary group-hover:text-primary-foreground transition-colors" asChild>
                         <a href={app.link} target="_blank" rel="noopener noreferrer">
                           {t("apps.visit")} {app.title} <ChevronRight className="ml-2 h-4 w-4" />
@@ -279,34 +283,19 @@ const Index = () => {
               "{t("home.about.desc")}"
             </motion.p>
             
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mt-16">
-              {[
-                { icon: Code, color: "blue", label: t("home.about.item1"), desc: t("home.about.item1Desc") },
-                { icon: Zap, color: "emerald", label: t("home.about.item2"), desc: t("home.about.item2Desc") },
-                { icon: Lightbulb, color: "purple", label: t("home.about.item3"), desc: t("home.about.item3Desc") },
-                { icon: GraduationCap, color: "amber", label: t("home.about.item4"), desc: t("home.about.item4Desc") },
-              ].map((item, idx) => (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.05 * idx, duration: 0.3 }}
-                  className="group p-8 rounded-3xl bg-card border border-border/50 hover:border-primary/20 hover:shadow-elegant transition-all will-change-transform"
-                >
-                  <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform ${
-                    item.color === "blue" ? "bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400" :
-                    item.color === "emerald" ? "bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400" :
-                    item.color === "purple" ? "bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400" :
-                    "bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400"
-                  }`}>
-                    <item.icon className="h-7 w-7" />
-                  </div>
-                  <h3 className="font-bold text-lg text-foreground mb-3">{item.label}</h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed">{item.desc}</p>
-                </motion.div>
-              ))}
-            </div>
+            <motion.div
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+            >
+              <Button size="lg" variant="outline" className="rounded-full" asChild>
+                <Link to="/about">
+                  {t("home.about.more")}
+                  <ChevronRight className="ml-2 h-5 w-5" />
+                </Link>
+              </Button>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -382,16 +371,6 @@ const Index = () => {
                 <CardDescription className="text-muted-foreground leading-relaxed">
                   {t("home.services.task.desc")}
                 </CardDescription>
-                <ul className="text-left space-y-3">
-                  {[1, 2, 3].map((i) => (
-                    <li key={i} className="flex items-center gap-3 text-sm text-muted-foreground">
-                      <div className="h-5 w-5 rounded-full bg-emerald-500/10 flex items-center justify-center flex-shrink-0">
-                        <CheckCircle className="h-3 w-3 text-emerald-500" />
-                      </div>
-                      <span>{t(`home.services.task.feat${i}`)}</span>
-                    </li>
-                  ))}
-                </ul>
               </CardContent>
             </Card>
 
@@ -406,16 +385,6 @@ const Index = () => {
                 <CardDescription className="text-muted-foreground leading-relaxed">
                   {t("home.services.opt.desc")}
                 </CardDescription>
-                <ul className="text-left space-y-3">
-                  {[1, 2, 3].map((i) => (
-                    <li key={i} className="flex items-center gap-3 text-sm text-muted-foreground">
-                      <div className="h-5 w-5 rounded-full bg-emerald-500/10 flex items-center justify-center flex-shrink-0">
-                        <CheckCircle className="h-3 w-3 text-emerald-500" />
-                      </div>
-                      <span>{t(`home.services.opt.feat${i}`)}</span>
-                    </li>
-                  ))}
-                </ul>
               </CardContent>
             </Card>
 
@@ -430,16 +399,6 @@ const Index = () => {
                 <CardDescription className="text-muted-foreground leading-relaxed">
                   {t("home.services.dev.desc")}
                 </CardDescription>
-                <ul className="text-left space-y-3">
-                  {[1, 2, 3].map((i) => (
-                    <li key={i} className="flex items-center gap-3 text-sm text-muted-foreground">
-                      <div className="h-5 w-5 rounded-full bg-emerald-500/10 flex items-center justify-center flex-shrink-0">
-                        <CheckCircle className="h-3 w-3 text-emerald-500" />
-                      </div>
-                      <span>{t(`home.services.dev.feat${i}`)}</span>
-                    </li>
-                  ))}
-                </ul>
               </CardContent>
             </Card>
 
@@ -454,18 +413,17 @@ const Index = () => {
                 <CardDescription className="text-muted-foreground leading-relaxed">
                   {t("home.services.course.desc")}
                 </CardDescription>
-                <ul className="text-left space-y-3">
-                  {[1, 2, 3].map((i) => (
-                    <li key={i} className="flex items-center gap-3 text-sm text-muted-foreground">
-                      <div className="h-5 w-5 rounded-full bg-emerald-500/10 flex items-center justify-center flex-shrink-0">
-                        <CheckCircle className="h-3 w-3 text-emerald-500" />
-                      </div>
-                      <span>{t(`home.services.course.feat${i}`)}</span>
-                    </li>
-                  ))}
-                </ul>
               </CardContent>
             </Card>
+          </div>
+
+          <div className="text-center mt-14">
+            <Button size="lg" variant="outline" className="rounded-full" asChild>
+              <Link to="/services">
+                {t("home.services.viewAll")}
+                <ChevronRight className="ml-2 h-5 w-5" />
+              </Link>
+            </Button>
           </div>
         </div>
       </section>

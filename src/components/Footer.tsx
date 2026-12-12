@@ -55,12 +55,18 @@ const Footer = () => {
           <div>
             <h4 className="font-semibold mb-4">{t("footer.services")}</h4>
             <ul className="space-y-2">
-              <li className="text-sm text-muted-foreground">{t("services.web.title")}</li>
-              <li className="text-sm text-muted-foreground">{t("services.mobile.title")}</li>
-              <li className="text-sm text-muted-foreground">{t("services.design.title")}</li>
-              <li className="text-sm text-muted-foreground">{t("services.consulting.title")}</li>
-              <li className="text-sm text-muted-foreground">{t("home.services.course.title")}</li>
-              <li className="text-sm text-muted-foreground">{t("home.services.task.title")}</li>
+              {[
+                "services.web.title",
+                "services.mobile.title",
+                "services.design.title",
+                "services.consulting.title",
+              ].map((key) => (
+                <li key={key}>
+                  <Link to="/services" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                    {t(key)}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 

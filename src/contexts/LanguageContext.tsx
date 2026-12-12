@@ -44,6 +44,7 @@ const translations = {
 
     "home.about.title": "Tentang Ondisia",
     "home.about.desc": "Ondisia adalah penyedia jasa digital terpercaya yang berfokus pada pembuatan website profesional, optimasi website, jasa pengerjaan tugas, serta kursus pembuatan website dari dasar hingga mahir.",
+    "home.about.more": "Selengkapnya Tentang Kami",
     "home.about.item1": "Pembuatan Website",
     "home.about.item1Desc": "Website profesional dan modern",
     "home.about.item2": "Optimasi Website",
@@ -75,6 +76,7 @@ const translations = {
     "home.services.course.feat1": "Dasar hingga framework",
     "home.services.course.feat2": "Praktik proyek nyata",
     "home.services.course.feat3": "Sertifikat",
+    "home.services.viewAll": "Lihat Semua Layanan",
 
     "home.why.title": "Mengapa Memilih Kami",
     "home.why.subtitle": "Keunggulan yang membuat Ondisia menjadi pilihan terbaik untuk kebutuhan website Anda",
@@ -342,6 +344,7 @@ const translations = {
 
     "home.about.title": "About Ondisia",
     "home.about.desc": "Ondisia is a trusted digital service provider focusing on professional website creation, website optimization, task assistance, and website development courses from basic to advanced.",
+    "home.about.more": "More About Us",
     "home.about.item1": "Website Creation",
     "home.about.item1Desc": "Professional and modern websites",
     "home.about.item2": "Website Optimization",
@@ -373,6 +376,7 @@ const translations = {
     "home.services.course.feat1": "Basics to frameworks",
     "home.services.course.feat2": "Real project practice",
     "home.services.course.feat3": "Certificate",
+    "home.services.viewAll": "View All Services",
 
     "home.why.title": "Why Choose Us",
     "home.why.subtitle": "Advantages that make Ondisia the best choice for your website needs",
